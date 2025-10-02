@@ -1,0 +1,12 @@
+
+usuario_id = $sesion->get('id');
+select * from materias where id = usuario_id;
+
+
+function getMaterias($usuario_id) {
+    $db = \Config\Database::connect();
+    $query = $db->query("SELECT * FROM materias WHERE usuario_id = ?", [$usuario_id, $inscrito = 1]);
+    return $query->getResultArray();
+}
+
+
